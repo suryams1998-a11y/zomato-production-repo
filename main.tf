@@ -63,3 +63,13 @@ resource "aws_eip_association" "webserver" {
   allocation_id  = aws_eip.webserver.id
 }
 
+
+# Adding Route53 Record
+resource "aws_route53_record" "webserver" {
+  zone_id = data.aws_route53_zone.domain.zone_id
+  name    = "${var.webserver_hostname}.${var.domain_name}"
+  type    = "A"
+  ttl     = 5
+  records = [ aws_eip.webserver.public_ip ]
+}
+

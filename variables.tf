@@ -33,3 +33,17 @@ locals {
     Name = "${var.project_name}-${var.project_environment}-webserver"
   }
 }
+
+
+variable "domain_name" {
+  type        = string
+  description = "My route53 Domain Name"
+  default     = "gayathris.shop"
+}
+
+variable "webserver_hostname" {
+  type        = string
+  description = "My webserver hostname"
+  default     = "terraform"
+}
+
