@@ -56,3 +56,10 @@ resource "aws_eip" "webserver" {
   domain = "vpc"
 }
 
+
+# Associating Eip To Webserver
+resource "aws_eip_association" "webserver" {
+  instance_id    = aws_instance.webserver.id
+  allocation_id  = aws_eip.webserver.id
+}
+
