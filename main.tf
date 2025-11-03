@@ -49,3 +49,10 @@ resource "aws_instance" "webserver" {
     "Environment" = var.project_environment
   }
 }
+
+
+# Allocating New Elastic Ip For Webserver.
+resource "aws_eip" "webserver" {
+  domain = "vpc"
+}
+
