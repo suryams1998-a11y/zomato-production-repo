@@ -35,3 +35,17 @@ resource "aws_security_group" "webserver_access" {
     ipv6_cidr_blocks = ["::/0"]
   }
 }
+
+
+resource "aws_instance" "webserver" {
+  ami                    = var.ami_id
+  instance_type          = var.instance_type
+  key_name               = aws_key_pair.authentication_key.key_name
+  vpc_security_group_ids = [aws_security_group.webserver_access.id]
+  user_data              = file("setup.sh")
+  tags = {
+    "Name"        = "webserver-${var.project_name}-${var.project_environment}"
+    "Project"     = var.project_name
+    "Environment" = var.project_environment
+  }
+}
